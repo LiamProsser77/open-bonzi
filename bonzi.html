@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OpenBonzi - Your Companion</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main id="bonziApp">
+
+        <header class="topbar">
+            <h1>OpenBonzi</h1>
+            <button id="stopButton" type="button">Stop talking</button>
+        </header>
+
+        <section id="companionArea">
+
+            <div id="speechBubble" aria-live="polite">
+                Hello! It's nice to meet you!
+            </div>
+
+            <div id="bonziCharacter">
+                <img
+                    id="bonziImage"
+                    src="assets/bonzi/idle.gif"
+                    alt="Bonzi, your animated desktop companion"
+                >
+            </div>
+
+        </section>
+
+        <section id="controls">
+
+            <form id="speechForm">
+                <input
+                    type="text"
+                    id="userSpeech"
+                    placeholder="Type something for Bonzi to say..."
+                    autocomplete="off"
+                    maxlength="500"
+                    required
+                >
+
+                <button type="submit">Speak</button>
+            </form>
+
+            <div class="actionButtons">
+                <button id="jokeButton" type="button">Tell me a joke</button>
+                <button id="storyButton" type="button">Tell me a story</button>
+                <button id="waveButton" type="button">Wave</button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="speech.js"></script>
+    <script src="personality.js"></script>
+    <script src="movement.js"></script>
+    <script src="bonzi.js"></script>
+
+</body>
+</html>
