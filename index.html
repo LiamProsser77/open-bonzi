@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenBonzi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="welcome">
+        <h1>OpenBonzi</h1>
+
+        <p>Hello! I'm Bonzi.</p>
+        <p>What should I call you?</p>
+
+        <form id="nameForm">
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter your name"
+                maxlength="40"
+                required
+                autocomplete="given-name"
+            >
+
+            <button type="submit">Start Bonzi</button>
+        </form>
+
+        <p class="small">Your desktop companion is ready!</p>
+    </main>
+
+    <script>
+        const form = document.getElementById("nameForm");
+        const username = document.getElementById("username");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const name = username.value.trim();
+
+            if (!name) return;
+
+            localStorage.setItem("bonziName", name);
+            window.location.href = "bonzi.html";
+        });
+    </script>
+
+</body>
+</html>
