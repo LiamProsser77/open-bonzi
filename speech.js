@@ -6,7 +6,6 @@ function loadBonziVoice() {
 
     if (!voices.length) return;
 
-    // Prefer an English male-sounding voice where available.
     bonziVoice =
         voices.find(voice =>
             voice.lang.startsWith("en") &&
@@ -18,6 +17,7 @@ function loadBonziVoice() {
 
 if ("speechSynthesis" in window) {
     loadBonziVoice();
+
     window.speechSynthesis.addEventListener(
         "voiceschanged",
         loadBonziVoice
