@@ -5,33 +5,41 @@ const companionArea = document.getElementById("companionArea");
 let bonziPosition = 50;
 let bonziMovementTimer = null;
 let bonziActionTimer = null;
+let bonziActionTimeout = null;
+let bonziWalkTimeout = null;
 let bonziCurrentAnimation = "idle";
+
+const bonziImages = {
+    idle: "bonzi-normal.png",
+    walk: "bonzi-vine.png",
+    talk: "bonzi-talking.png",
+    wave: "bonzi-waving.png",
+    handsout: "bonzi-handsout.png",
+    sleep: "bonzi-sleeping.png"
+};
 
 function setBonziAnimation(animation) {
     if (!bonziImage) return;
 
-    // Keep the talking animation while Bonzi is speaking.
+    // Keep the talking pose while Bonzi is speaking.
     if (bonziIsSpeaking && animation !== "talk") return;
 
+    const imageFile = bonziImages[animation] || bonziImages.idle;
+
     bonziCurrentAnimation = animation;
-    bonziImage.src = `assets/bonzi/${animation}.gif`;
+    bonziImage.src = imageFile;
 }
 
 function moveBonzi() {
-    if (!bonziCharacter || !companionArea) return;
+    if (!bonziCharacter || !companionArea || bonziIsSpeaking) return;
 
     const areaWidth = companionArea.clientWidth;
     const characterWidth = bonziCharacter.offsetWidth;
 
-    const maxPosition = Math.max(
-        0,
-        areaWidth - characterWidth
-    );
-
+    const maxPosition = Math.max(0, areaWidth - characterWidth);
     const newPosition = Math.random() * maxPosition;
 
     bonziCharacter.style.left = `${newPosition}px`;
-    bonziCharacter.style.transform = "none";
 
     // Face the direction Bonzi is walking.
     bonziCharacter.style.transform =
@@ -39,9 +47,10 @@ function moveBonzi() {
 
     bonziPosition = newPosition;
 
+    clearTimeout(bonziWalkTimeout);
     setBonziAnimation("walk");
 
-    setTimeout(() => {
+    bonziWalkTimeout = setTimeout(() => {
         if (!bonziIsSpeaking) {
             setBonziAnimation("idle");
         }
@@ -53,7 +62,7 @@ function bonziRandomAction() {
 
     const actions = [
         "wave",
-        "dance",
+        "handsout",
         "sleep",
         "idle"
     ];
@@ -62,10 +71,11 @@ function bonziRandomAction() {
         Math.floor(Math.random() * actions.length)
     ];
 
+    clearTimeout(bonziActionTimeout);
     setBonziAnimation(action);
 
     if (action !== "idle") {
-        setTimeout(() => {
+        bonziActionTimeout = setTimeout(() => {
             if (!bonziIsSpeaking) {
                 setBonziAnimation("idle");
             }
@@ -90,4 +100,7 @@ function startBonziMovement() {
 function stopBonziMovement() {
     clearInterval(bonziMovementTimer);
     clearInterval(bonziActionTimer);
+
+    clearTimeout(bonziActionTimeout);
+    clearTimeout(bonziWalkTimeout);
 }
