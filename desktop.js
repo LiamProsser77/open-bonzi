@@ -4,8 +4,7 @@ const path = require("path");
 let bonziWindow;
 
 function createBonziWindow() {
-    const display = screen.getPrimaryDisplay();
-    const workArea = display.workArea;
+    const workArea = screen.getPrimaryDisplay().workArea;
 
     bonziWindow = new BrowserWindow({
         width: 300,
@@ -20,6 +19,7 @@ function createBonziWindow() {
         skipTaskbar: true,
         hasShadow: false,
         webPreferences: {
+            preload: path.join(__dirname, "preload.js"),
             contextIsolation: true,
             nodeIntegration: false,
             sandbox: true
@@ -27,7 +27,6 @@ function createBonziWindow() {
     });
 
     bonziWindow.loadFile(path.join(__dirname, "bonzi.html"));
-
     bonziWindow.setAlwaysOnTop(true, "floating");
 
     bonziWindow.on("closed", function() {
