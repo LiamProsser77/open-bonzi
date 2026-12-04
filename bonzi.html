@@ -6,6 +6,8 @@
 
     <title>OpenBonzi - Your Companion</title>
 
+    <meta name="theme-color" content="#8b5cf6">
+    <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,7 +16,16 @@
 
         <header class="topbar">
             <h1>OpenBonzi</h1>
-            <button id="stopButton" type="button">Stop talking</button>
+
+            <div>
+                <button id="installButton" type="button" hidden>
+                    Install OpenBonzi
+                </button>
+
+                <button id="stopButton" type="button">
+                    Stop talking
+                </button>
+            </div>
         </header>
 
         <section id="companionArea">
@@ -26,8 +37,10 @@
             <div id="bonziCharacter">
                 <img
                     id="bonziImage"
-                    src="assets/bonzi/idle.gif"
+                    src="bonzi-normal.png"
                     alt="Bonzi, your animated desktop companion"
+                    width="300"
+                    height="375"
                 >
             </div>
 
@@ -49,9 +62,17 @@
             </form>
 
             <div class="actionButtons">
-                <button id="jokeButton" type="button">Tell me a joke</button>
-                <button id="storyButton" type="button">Tell me a story</button>
-                <button id="waveButton" type="button">Wave</button>
+                <button id="jokeButton" type="button">
+                    Tell me a joke
+                </button>
+
+                <button id="storyButton" type="button">
+                    Tell me a story
+                </button>
+
+                <button id="waveButton" type="button">
+                    Wave
+                </button>
             </div>
 
         </section>
@@ -62,6 +83,7 @@
     <script src="personality.js"></script>
     <script src="movement.js"></script>
     <script src="bonzi.js"></script>
+    <script src="pwa.js"></script>
 
 </body>
 </html>
