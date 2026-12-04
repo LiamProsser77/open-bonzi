@@ -28,6 +28,15 @@ button:hover {
     background: #dddddd;
 }
 
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+[hidden] {
+    display: none !important;
+}
+
 .welcome {
     width: min(420px, calc(100% - 32px));
     margin: 100px auto;
@@ -79,6 +88,7 @@ input {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
     padding: 12px 20px;
     background: white;
     border-bottom: 1px solid #cccccc;
@@ -87,6 +97,18 @@ input {
 .topbar h1 {
     margin: 0;
     font-size: 22px;
+}
+
+.topbar > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#installButton {
+    background: #70269a;
+    color: white;
+    border-color: #70269a;
 }
 
 #companionArea {
@@ -107,20 +129,27 @@ input {
     border: 2px solid #777777;
     border-radius: 12px;
     text-align: center;
+    z-index: 2;
 }
 
 #bonziCharacter {
     position: absolute;
     bottom: 15px;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
+    transform: none;
+    width: 180px;
+    height: 225px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
 }
 
 #bonziImage {
     display: block;
     width: 180px;
-    height: auto;
+    height: 225px;
     object-fit: contain;
+    object-position: bottom center;
 }
 
 #controls {
@@ -156,8 +185,22 @@ input {
         margin-top: 50px;
     }
 
+    .topbar {
+        padding: 12px;
+    }
+
+    .topbar h1 {
+        font-size: 19px;
+    }
+
+    #bonziCharacter {
+        width: 145px;
+        height: 181px;
+    }
+
     #bonziImage {
         width: 145px;
+        height: 181px;
     }
 
     #speechForm {
