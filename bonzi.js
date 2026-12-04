@@ -13,51 +13,61 @@ document.addEventListener("DOMContentLoaded", function() {
     speakBonzi(`Hello ${username}! I'm BonziBuddy! It's great to meet you!`);
 
     // Speak whatever the user types.
-    speechForm.addEventListener("submit", function(event) {
-        event.preventDefault();
+    if (speechForm && speechInput) {
+        speechForm.addEventListener("submit", function(event) {
+            event.preventDefault();
 
-        const message = speechInput.value.trim();
+            const message = speechInput.value.trim();
 
-        if (!message) return;
+            if (!message) return;
 
-        speakBonzi(message);
-        speechInput.value = "";
-    });
+            speakBonzi(message);
+            speechInput.value = "";
+        });
+    }
 
     // Tell a random joke.
-    jokeButton.addEventListener("click", function() {
-        bonziTellJoke();
-    });
+    if (jokeButton) {
+        jokeButton.addEventListener("click", function() {
+            bonziTellJoke();
+        });
+    }
 
     // Tell a story.
-    storyButton.addEventListener("click", function() {
-        bonziTellStory();
-    });
+    if (storyButton) {
+        storyButton.addEventListener("click", function() {
+            bonziTellStory();
+        });
+    }
 
     // Wave hello.
-    waveButton.addEventListener("click", function() {
-        setBonziAnimation("wave");
-        speakBonzi("Hello there! Nice to see you!");
-
-        setTimeout(() => {
-            if (!bonziIsSpeaking) {
-                setBonziAnimation("idle");
+    if (waveButton) {
+        waveButton.addEventListener("click", function() {
+            if (bonziIsSpeaking) {
+                stopBonzi();
             }
-        }, 3000);
-    });
 
-    // Stop speaking and movement.
-    stopButton.addEventListener("click", function() {
-        stopBonzi();
-        stopBonziMovement();
-        showBonziMessage("I'll be quiet now!");
-    });
+            setBonziAnimation("wave");
+
+            setTimeout(function() {
+                speakBonzi("Hello there! Nice to see you!");
+            }, 1200);
+        });
+    }
+
+    // Stop speaking without disabling movement.
+    if (stopButton) {
+        stopButton.addEventListener("click", function() {
+            stopBonzi();
+            showBonziMessage("I'll be quiet now!");
+        });
+    }
 
     // Let Bonzi move around.
     startBonziMovement();
 
     // Random comments while the companion is active.
-    setInterval(() => {
+    setInterval(function() {
         if (!bonziIsSpeaking && Math.random() < 0.35) {
             bonziMakeComment();
         }
