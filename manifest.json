@@ -1,0 +1,11 @@
+{
+  "name": "OpenBonzi",
+  "short_name": "Bonzi",
+  "description": "An open-source desktop companion inspired by BonziBuddy.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5e6d3",
+  "theme_color": "#8b5cf6",
+  "icons": []
+}
