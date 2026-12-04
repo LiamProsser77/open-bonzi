@@ -1,0 +1,35 @@
+{
+    "name": "openbonzi",
+    "version": "1.0.0",
+    "description": "An open-source desktop companion inspired by BonziBuddy.",
+    "main": "desktop.js",
+    "author": "Liam Prosser",
+    "license": "MIT",
+    "scripts": {
+        "start": "electron .",
+        "build:windows": "electron-builder --win",
+        "build:linux": "electron-builder --linux",
+        "build:mac": "electron-builder --mac"
+    },
+    "devDependencies": {
+        "electron": "^39.0.0",
+        "electron-builder": "^26.0.0"
+    },
+    "build": {
+        "appId": "org.openbonzi.desktop",
+        "productName": "OpenBonzi",
+        "files": [
+            "**/*",
+            "!node_modules/*/{README.md,CHANGELOG.md,LICENSE}"
+        ],
+        "win": {
+            "target": "nsis"
+        },
+        "linux": {
+            "target": "AppImage"
+        },
+        "mac": {
+            "target": "dmg"
+        }
+    }
+}
