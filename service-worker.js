@@ -1,4 +1,4 @@
-const CACHE_NAME = "openbonzi-v1";
+const CACHE_NAME = "openbonzi-v2";
 
 const FILES_TO_CACHE = [
     "./",
@@ -9,6 +9,7 @@ const FILES_TO_CACHE = [
     "./personality.js",
     "./movement.js",
     "./bonzi.js",
+    "./pwa.js",
     "./manifest.json",
     "./bonzi-normal.png",
     "./bonzi-vine.png",
@@ -30,8 +31,12 @@ self.addEventListener("activate", function(event) {
         caches.keys().then(function(cacheNames) {
             return Promise.all(
                 cacheNames
-                    .filter(name => name !== CACHE_NAME)
-                    .map(name => caches.delete(name))
+                    .filter(function(name) {
+                        return name !== CACHE_NAME;
+                    })
+                    .map(function(name) {
+                        return caches.delete(name);
+                    })
             );
         })
     );
